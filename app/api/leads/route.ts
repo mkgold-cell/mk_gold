@@ -103,6 +103,49 @@ async function syncLeadToSheets(lead: Lead): Promise<void> {
   }
 }
 
+/* ─── CRM webhook sync (non-blocking, best-effort) ──────────────── */
+
+// Maps our internal source values to the CRM's allowed source values.
+// Sources not listed here are silently skipped (admin entries, branch pages, etc.)
+const CRM_SOURCE_MAP: Record<string, string> = {
+  "popup-lead-form": "popup-lead-form",
+  "calculator-gate": "calculator-gate",
+  "contact-form":    "website-contact",
+  "website-contact": "website-contact",
+};
+
+async function syncLeadToCRM(lead: Lead): Promise<void> {
+  const url = process.env.CRM_WEBHOOK_URL;
+  if (!url) return;
+
+  const crmSource = CRM_SOURCE_MAP[lead.source];
+  if (!crmSource) return; // source not mapped — skip
+
+  // Build payload, omitting undefined fields
+  const payload: Record<string, unknown> = {
+    name:   lead.name,
+    phone:  lead.phone,
+    source: crmSource,
+  };
+  if (lead.city)         payload.city         = lead.city;
+  if (lead.weight_grams) payload.weight_grams = Number(lead.weight_grams);
+  if (lead.notes)        payload.notes        = lead.notes;
+
+  try {
+    const res = await fetch(url, {
+      method:  "POST",
+      headers: { "Content-Type": "application/json" },
+      body:    JSON.stringify(payload),
+    });
+    if (!res.ok) {
+      const text = await res.text().catch(() => "");
+      console.error("[crm-sync] HTTP error:", res.status, text.slice(0, 200));
+    }
+  } catch (err) {
+    console.error("[crm-sync] failed:", err);
+  }
+}
+
 /* ─── Simple in-memory rate limiter ─────────────────────────────── */
 
 interface RateEntry {
@@ -286,6 +329,9 @@ export async function POST(req: NextRequest) {
 
     // Sync to Google Sheets (non-blocking)
     syncLeadToSheets(lead).catch(() => {});
+
+    // Forward to CRM (non-blocking)
+    syncLeadToCRM(lead).catch(() => {});
 
     return NextResponse.json({ success: true, id: lead.id }, { status: 201 });
   } catch (err) {

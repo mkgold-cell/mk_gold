@@ -73,8 +73,10 @@ export async function GET() {
     const data = await res.json();
     console.log("[api/reviews] Places API status:", data.status);
 
-    if (data.status !== "OK")
-      throw new Error(`Places API status: ${data.status}`);
+    if (data.status !== "OK") {
+      console.error("[api/reviews] Places API error_message:", data.error_message);
+      throw new Error(`Places API status: ${data.status} - ${data.error_message || "No error message provided"}`);
+    }
 
     const result = data.result;
     const reviews: Review[] = (result.reviews ?? [])

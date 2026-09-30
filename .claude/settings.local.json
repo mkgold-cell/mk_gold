@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000/api/leads 2>&1)",
+      "Bash(curl -s -w \"\\\\n---HTTP %{http_code}---\\\\n\" -X POST http://localhost:3000/api/leads \\\\\n  -H \"Content-Type: application/json\" \\\\\n  -d '{\"name\":\"Test Popup User\",\"phone\":\"9876543210\",\"source\":\"popup-lead-form\",\"city\":\"Bangalore\",\"weight_grams\":\"20\",\"notes\":\"Test from popup form\"}')",
+      "Bash(node -e \"const { Client } = require\\('pg'\\); const c = new Client\\({ connectionString: 'postgresql://postgres:rXPSVhahFPWBHEaZQyJthOMCRYmzXcOf@monorail.proxy.rlwy.net:24077/railway', connectionTimeoutMillis: 5000 }\\); c.connect\\(\\).then\\(\\(\\) => { console.log\\('DB OK'\\); c.end\\(\\); }\\).catch\\(e => console.log\\('DB ERROR:', e.message\\)\\);\" 2>&1)",
+      "Bash(cd \"C:\\\\Users\\\\Ravi Desai\\\\Downloads\\\\MK Gold\\\\mkgold.in\" && node -e \"const { Client } = require\\('./node_modules/pg'\\); const c = new Client\\({ connectionString: 'postgresql://postgres:rXPSVhahFPWBHEaZQyJthOMCRYmzXcOf@monorail.proxy.rlwy.net:24077/railway', connectionTimeoutMillis: 5000 }\\); c.connect\\(\\).then\\(\\(\\) => { console.log\\('DB OK'\\); c.end\\(\\); }\\).catch\\(e => console.log\\('DB ERROR:', e.message\\)\\);\" 2>&1)",
+      "Bash(cd \"C:\\\\Users\\\\Ravi Desai\\\\Downloads\\\\MK Gold\\\\mkgold.in\" && npx -y pg-cli \"postgresql://postgres:rXPSVhahFPWBHEaZQyJthOMCRYmzXcOf@monorail.proxy.rlwy.net:24077/railway\" --command \"SELECT 1 AS ok\" 2>&1 || curl -s --max-time 5 \"https://monorail.proxy.rlwy.net:24077\" 2>&1 | head -5)",
+      "Bash(curl -s --max-time 5 -o /dev/null -w \"TCP connect: %{http_code} / time: %{time_connect}s\" \"https://monorail.proxy.rlwy.net:24077\" 2>&1)",
+      "Bash(cd \"C:\\\\Users\\\\Ravi Desai\\\\Downloads\\\\MK Gold\\\\mkgold.in\" && npx tsc --noEmit --skipLibCheck 2>&1 | head -30)",
+      "Bash(cd \"C:\\\\Users\\\\Ravi Desai\\\\Downloads\\\\MK Gold\\\\mkgold.in\" && curl -s -X POST http://localhost:3000/api/leads \\\\\n  -H \"Content-Type: application/json\" \\\\\n  -d '{\"name\":\"Debug Test\",\"phone\":\"9876543210\",\"source\":\"popup-lead-form\",\"city\":\"Bangalore\"}' 2>&1)",
+      "Bash(cd \"C:\\\\Users\\\\Ravi Desai\\\\Downloads\\\\MK Gold\\\\mkgold.in\" && node -e \"\nconst postgres = require\\('./node_modules/postgres'\\);\nconst client = postgres\\('postgresql://postgres:rXPSVhahFPWBHEaZQyJthOMCRYmzXcOf@monorail.proxy.rlwy.net:24077/railway', { ssl: { rejectUnauthorized: false }, connect_timeout: 5 }\\);\nclient\\\\`SELECT 1 AS ok\\\\`.then\\(r => { console.log\\('DB OK:', r\\); client.end\\(\\); }\\).catch\\(e => { console.log\\('DB ERROR:', e.message\\); client.end\\(\\); }\\);\n\" 2>&1)",
+      "Bash(curl -s -w \"\\\\n---HTTP %{http_code}---\\\\n\" -X POST https://api.mkgold.tech/api/v1.0/webhook/leads \\\\\n  -H \"Content-Type: application/json\" \\\\\n  -d '{\"name\":\"Test Popup User\",\"phone\":\"9876543210\",\"source\":\"popup-lead-form\",\"city\":\"Bangalore\",\"weight_grams\":20,\"notes\":\"Test from mkgold.in popup\"}' 2>&1)"
+    ]
+  }
+}
