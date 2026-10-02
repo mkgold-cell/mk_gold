@@ -131,10 +131,14 @@ async function syncLeadToCRM(lead: Lead): Promise<void> {
   if (lead.weight_grams) payload.weight_grams = Number(lead.weight_grams);
   if (lead.notes)        payload.notes        = lead.notes;
 
+  const apiKey = process.env.CRM_WEBHOOK_API_KEY;
+  const headers: Record<string, string> = { "Content-Type": "application/json" };
+  if (apiKey) headers["x-api-key"] = apiKey;
+
   try {
     const res = await fetch(url, {
       method:  "POST",
-      headers: { "Content-Type": "application/json" },
+      headers,
       body:    JSON.stringify(payload),
     });
     if (!res.ok) {
