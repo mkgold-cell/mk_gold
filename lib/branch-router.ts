@@ -77,7 +77,7 @@ export const BRANCHES: Branch[] = [
     city: "Bangalore",
     area: "Basaveshwaranagar",
     address: "Basaveshwaranagar, Bangalore, Karnataka 560079",
-    phone: "+91 70195 00600 0000",
+    phone: "+91 70195 00600 00000000",
     whatsapp: "+917019500600",
     coordinates: { lat: 12.9803, lng: 77.5324 },
     openHours: { days: "Mon–Sat", time: "9:30 AM – 7:00 PM" },
