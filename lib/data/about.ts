@@ -20,7 +20,7 @@ export const VALUES = [
 export const CITIES = [
   {
     name: "Bangalore",
-    branches: 2,
+    branches: 3,
     href: "/sell-gold-bangalore",
     comingSoon: false,
   },
