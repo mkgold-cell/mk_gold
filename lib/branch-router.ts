@@ -105,23 +105,23 @@ export const BRANCHES: Branch[] = [
       "https://www.google.com/maps/dir/?api=1&destination=13.0215,77.5485",
     active: false,
   },
-  // {
-  //   slug: "sell-gold-jayanagar",
-  //   name: "MK Gold Jayanagar",
-  //   city: "Bangalore",
-  //   area: "Jayanagar",
-  //   address: "Jayanagar, Bangalore, Karnataka 560041",
-  //   phone: "+91 70195 00600",
-  //   whatsapp: "+917019500600",
-  //   coordinates: { lat: 12.9299, lng: 77.5832 },
-  //   openHours: { days: "Mon–Sat", time: "9:30 AM – 7:00 PM" },
-  //   landmarksNear:
-  //     "Near Jayanagar 4th Block Shopping Complex and South End Circle",
-  //   mapEmbed:
-  //     "https://maps.google.com/maps?q=12.9299,77.5832&z=15&output=embed",
-  //   googleMapsUrl:
-  //     "https://www.google.com/maps/dir/?api=1&destination=12.9299,77.5832",
-  // },
+  {
+    slug: "sell-gold-jayanagar",
+    name: "MK Gold Jayanagar",
+    city: "Bangalore",
+    area: "Jayanagar",
+    address: "Jayanagar, Bangalore, Karnataka 560041",
+    phone: "+91 70195 00600",
+    whatsapp: "+917019500600",
+    coordinates: { lat: 12.9299, lng: 77.5832 },
+    openHours: { days: "Mon–Sat", time: "9:30 AM – 7:00 PM" },
+    landmarksNear:
+      "Near Jayanagar 4th Block Shopping Complex and South End Circle",
+    mapEmbed:
+      "https://maps.google.com/maps?q=12.9299,77.5832&z=15&output=embed",
+    googleMapsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=12.9299,77.5832",
+  },
   {
     slug: "sell-gold-indiranagar",
     name: "MK Gold Indiranagar",
