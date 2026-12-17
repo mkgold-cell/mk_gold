@@ -1584,7 +1584,7 @@ function LocalStepsSection() {
               color: "#512561",
             }}
           >
-            Our Gold Evaluation Process 1
+            Our Gold Evaluation Process
           </h2>
           <p
             style={{
