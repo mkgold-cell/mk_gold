@@ -340,9 +340,9 @@ function loadMapsSDK(): Promise<void> {
 
 const CITY_CENTERS: Record<City, { lat: number; lng: number; zoom: number }> = {
   Bangalore: { lat: 12.94, lng: 77.61, zoom: 12 },
-  Mysore: { lat: 12.31, lng: 76.64, zoom: 13 },
-  Mangalore: { lat: 12.8765, lng: 74.8444, zoom: 14 },
-  Davangere: { lat: 14.4644, lng: 75.9218, zoom: 14 },
+  // Mysore: { lat: 12.31, lng: 76.64, zoom: 13 },
+  // Mangalore: { lat: 12.8765, lng: 74.8444, zoom: 14 },
+  // Davangere: { lat: 14.4644, lng: 75.9218, zoom: 14 },
 };
 
 /* ─── Branch marker pin factory (AdvancedMarkerElement) ─────────── */
