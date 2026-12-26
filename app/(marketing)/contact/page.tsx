@@ -88,7 +88,7 @@ export default function ContactPage() {
           {/* Quick stats row */}
           <div className="mk-contact-stats reveal delay-1">
             {[
-              { value: "16", label: "Branches" },
+              { value: "4", label: "Branches" },
               { value: "4", label: "Cities" },
               { value: "45 min", label: "Avg. payout time" },
               { value: "Mon – Sat", label: "9:30 AM – 7:00 PM" },
